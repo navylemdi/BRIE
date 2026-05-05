@@ -149,6 +149,79 @@ class Stiffness():
         Kn = (1/(self.K_i**(2/3)) + 1/(self.K_i**(2/3)))**(-3/2)
         return Kn
 
+class disp_solve_radial():
+    def __init__(self, bearing: Bearing, loads:BearingLoads):
+        self.__bearing = bearing
+        self.__loads = loads
+        self.__Kn = Stiffness(self.__bearing, self.__bearing.alpha0).K_n
+        self.res = self.solve_radial(self.__loads.Fr, self.__bearing.Z, self.__Kn, self.__bearing._Pd)
+
+    def delta_psi(self, deltar, psi, Pd):
+        return deltar*np.cos(psi) - 0.5 * Pd
+
+    def Qmax(self, Kn, deltar, Pd):
+        return Kn*(deltar - 0.5*Pd)**1.5
+
+    def Qmax_approx(self, Fr, Z, alpha):
+        return 5*Fr/(Z*np.cos(alpha))
+
+    def Qpsi(self, Kn, deltar, Pd, epsilon, psi):
+        return self.Qmax(Kn, deltar, Pd) * (1-1/2/epsilon * (1- np.cos(psi)))**1.5
+
+    def Jr(self, epsilon):
+        #Verified
+        if np.abs(epsilon)>1:
+            psil=np.pi
+        else:
+            psil = np.arccos(1-2*epsilon)
+        integrand = lambda p: 1/(2*np.pi) * (1-1/(2*epsilon)*(1-np.cos(p)))**1.5 * np.cos(p)
+        result, abserr = integrate.quad(integrand, -psil , psil, limit=200)
+        return result
+
+    def psil(self, Pd, deltar):
+        #Verified
+        return np.arccos(Pd/(2*deltar))
+
+    def eps(self, Pd, deltar):
+        #Verified
+        return 0.5 * (1-Pd/(2*deltar))
+
+    def func(self, deltar, Fr, Z, Kn, Pd):
+        epsilon = self.eps(Pd, deltar)
+
+        return Fr-Z*Kn*(deltar-0.5*Pd)**1.5 * self.Jr(epsilon)#Fr - Z*Kn*(deltar-0.5*Pd)**1.5 * Jr(epsilon)
+
+    def eps_prim(self, Deltar, Pd):
+        return Pd/(4*Deltar**2)
+
+    def Jrprime(self, Deltar, Pd):
+        epsilon = self.eps(Deltar, Pd)
+        if np.abs(epsilon)>1:
+            psil=np.pi
+        else:
+            psil = np.arccos(1-2*epsilon)
+        integrand = lambda p: self.eps_prim(Deltar, Pd)*1/(2*np.pi) * 1.5 * (1-1/(2*epsilon)*(1-np.cos(p)))**0.5 *(1-np.cos(p))/(2*epsilon**2) * np.cos(p)
+        result, abserr = integrate.quad(integrand, -psil , psil, limit=200)
+        return result
+
+    def funcprim(self, Deltar, Fr, Z, Kn , Pd):
+        epsilon = self.eps(Pd, Deltar)
+        return -Z*Kn*1.5*(Deltar-Pd/2)**0.5*self.Jr(epsilon) - Z*Kn*(Deltar-Pd/2)**1.5 * self.Jrprime(Deltar, Pd)
+
+    def solve_radial(self, Fr, Z, Kn, Pd):
+        x0 = Pd
+        res, infodict, ier, mesg = fsolve(self.func, x0, args=(Fr, Z, Kn, Pd), full_output=True)
+        # print('x0', x0)
+        # print('f(res)', func(res[0], Fr, Z, Kn, Pd))
+        # print('result', res)
+        # print('result mm', res[0] * self.A *1000, res[1] * self.A*1000, np.degrees(res[2] * self.A))
+        # print(mesg)
+        # print(infodict)
+        if ier == 1: 
+            return res[0]
+        else:
+            raise Exception("\n No solution has been found")
+        
 class disp_solve_static():
     def __init__(self, bearing: Bearing, loads : BearingLoads):
         self.__bearing = bearing
