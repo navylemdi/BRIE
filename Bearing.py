@@ -62,8 +62,10 @@ class Bearing():
         return np.arccos(1-self._Pd/(2*self.A))
     
     def Pd(self):
-        return self.outer.d - self.inner.d - 2*self.ball.D
-        # return 2*self.B*self.ball.D * (1-np.cos(self.alpha0))
+        pd = self.outer.d - self.inner.d - 2*self.ball.D
+        if pd <= 0:
+            raise ValueError(f"Diametral clearance Pd must be positive. Got Pd={pd} m (outer.d={self.outer.d}, inner.d={self.inner.d}, ball.D={self.ball.D})")
+        return pd
     
     def Pe(self):
         "Verified"
