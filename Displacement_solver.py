@@ -221,7 +221,34 @@ class disp_solve_radial():
             return res[0]
         else:
             raise Exception("\n No solution has been found")
-        
+
+class disp_solve_axial():
+    def __init__(self, bearing: Bearing, loads:BearingLoads):
+        self.__bearing = bearing
+        self.__loads = loads
+        self.res = self.deltaa()
+    
+    def func(self, alpha, alpha0, Fa, Z, Kn, B, D):
+        return Fa/(Z*Kn*B*D) - np.sin(alpha)*(np.cos(alpha0)/np.cos(alpha) - 1)**1.5  
+    
+    def deltaa(self):
+        compteur=0
+        alpha_old=self.__bearing.alpha0
+        K_n = Stiffness(self.__bearing, alpha_old).K_n
+        residus=10
+        while compteur<100:
+            res_alpha = fsolve(self.func, alpha_old, args=(self.__bearing.alpha0, self.__loads.Fa, self.__bearing.Z, K_n, self.__bearing.B, self.__bearing.ball.D))
+            alpha = res_alpha[0]
+            K_n = Stiffness(self.__bearing, alpha).K_n
+            residus=alpha-alpha_old
+            compteur+=1
+            alpha_old = alpha
+            if np.abs(residus)<1e-6:
+                return self.__bearing.B*self.__bearing.ball.D*np.sin(alpha-self.__bearing.alpha0)/np.cos(alpha)
+        return None
+    
+  
+    
 class disp_solve_static():
     def __init__(self, bearing: Bearing, loads : BearingLoads):
         self.__bearing = bearing
@@ -375,12 +402,13 @@ class disp_solve_static():
             Fr (float): Radial force applied on the inner ring [N]
             M (float): Moment applied on the inner ring [Nm]
         """
+        x0 = [self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, -self.__bearing._Theta/self.__bearing.A/2]
         res, infodict, ier, mesg = fsolve(self.__system, x0, fprime=self.__Jacobian, full_output=True)
         # print('x0', x0)
-        # print('f(res)', self.system(res))
+        print('f(res)', self.__system(res))
         # print('result', res)
         # print('result mm', res[0] * self.A *1000, res[1] * self.A*1000, np.degrees(res[2] * self.A))
-        # print(mesg)
+        print(mesg)
         # print(infodict)
         return res[0], res[1], res[2], ier
     
