@@ -26,13 +26,14 @@ class Bearing():
         self._dm=self.dm()
         self.fi=self.conformity(self.inner)
         self.fo=self.conformity(self.outer)
+        self._validate_conformity()
         # print('RBx', (self.dm-self.ball.D*np.cos(alpha0))/(2*np.cos(self.alpha0)))
         self.B = self.fi+self.fo-1
         self.A = self.B * self.ball.D
         self._Pd = self.Pd()
         self.alpha0 = self.alpha0_calc()
         self._Pe = self.Pe()
-        
+        self._Theta = self.Theta()
         self.psi_array = self.psi_range()
         self._Ri = self.Ri()
         self._Ro = self.Ro()
@@ -47,6 +48,11 @@ class Bearing():
             float: Conformity
         """
         return ring.r/self.ball.D
+    
+    def _validate_conformity(self):
+        """Check that fi and fo are > 0.5"""
+        if self.fi <= 0.5 or self.fo <= 0.5:
+            raise ValueError(f"Conformity values must be > 0.5. Got fi={self.fi}, fo={self.fo}")
     
     def dm(self):
         return np.mean([self.outer.d, self.inner.d])
