@@ -72,15 +72,15 @@ class Bearing():
         return 2*self.A*np.sin(self.alpha0)
     
     def Thetai(self):
-        "Inner free angle of misalignment"
+        "Inner free angle of misalignment [rad]"
         return np.arccos(1-(self._Pd*((2*self.fi-1)*self.ball.D-self._Pd/2))/(2*self._dm*(self._dm+(2*self.fi-1)*self.ball.D-self._Pd/2)))
     
     def Thetao(self):
-        "Outer free angle of misalignment"
+        "Outer free angle of misalignment [rad]"
         return np.arccos(1-(self._Pd*((2*self.fo-1)*self.ball.D - self._Pd/2))/(2*self._dm*(self._dm-(2*self.fo-1)*self.ball.D+self._Pd/2)))
     
     def Theta(self):
-        "Free contact angle of misalignment"
+        "Free contact angle of misalignment [rad]"
         return 2*np.arccos(1-self._Pd/(4*self._dm) * (((2*self.fi-1)*self.ball.D-self._Pd/2)/(self._dm+(2*self.fi-1)*self.ball.D-self._Pd/2) + ((2*self.fo-1)*self.ball.D - self._Pd/2)/(self._dm-(2*self.fo-1)*self.ball.D+self._Pd/2)))
     
     def Ri(self):
