@@ -326,49 +326,49 @@ class disp_solve_static():
             sum += (self.__Du1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df1_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df1_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du1_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
         
-    def __Df1_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df1_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du1_Dthetabar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DThetabar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
 
-    def __Df2_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df2_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du2_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u2(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df2_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df2_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du2_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u2(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df2_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df2_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du2_Dthetabar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u2(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DThetabar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df3_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df3_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += np.cos(psi)*(self.__Du1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df3_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df3_DdeltaRbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += np.cos(psi)*(self.__Du1_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
         return -self.__Kn * self.__A**1.5 * sum
     
-    def __Df3_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df3_Dthetabar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += np.cos(psi)*(self.__Du1_Dthetabar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DThetabar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
@@ -376,31 +376,33 @@ class disp_solve_static():
     
     def __Jacobian(self, X):
         DeltaAbar, DeltaRbar, Thetabar = X[0], X[1], X[2]
-        return np.array([[self.__Df1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df1_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df1_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)],
-                         [self.__Df2_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df2_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df2_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)],
-                         [self.__Df3_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df3_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.__Df3_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)]])
+        return np.array([[self.Df1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.Df1_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.Df1_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)],
+                         [self.Df2_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.Df2_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.Df2_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)],
+                         [self.Df3_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar), self.Df3_DdeltaRbar(DeltaAbar, DeltaRbar, Thetabar), self.Df3_Dthetabar(DeltaAbar, DeltaRbar, Thetabar)]])
     
-    def __f1(self, DeltaAbar, DeltaRbar, Thetabar):
+    def f1(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) -1)**1.5 * (np.sin(self.__alpha0) + DeltaAbar + self.__Ri*Thetabar*np.cos(psi)) / self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)
         return self.__Fa - self.__Kn * self.__A**1.5 * sum
     
-    def __f2(self, DeltaAbar, DeltaRbar, Thetabar):
+    def f2(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) -1)**1.5 * (np.cos(self.__alpha0) + DeltaRbar*np.cos(psi))*np.cos(psi) / self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)
         return self.__Fr - self.__Kn * self.__A**1.5 * sum
     
-    def __f3(self, DeltaAbar, DeltaRbar, Thetabar):
+    def f3(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) -1)**1.5 * (np.sin(self.__alpha0) + DeltaAbar + self.__Ri*Thetabar*np.cos(psi))*np.cos(psi) / self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)
-        return self.__M - (self.__dm/2)*self.__Kn * self.__A**1.5 * sum
+        return (self.__M - (self.__dm/2)*self.__Kn * self.__A**1.5 * sum)
     
-    def __system(self, X):
+    def system(self, X):
             DeltaAbar, DeltaRbar, Thetabar = X[0], X[1], X[2]
-            return [self.__f1(DeltaAbar, DeltaRbar, Thetabar), self.__f2(DeltaAbar, DeltaRbar, Thetabar), self.__f3(DeltaAbar, DeltaRbar, Thetabar)]
+            return [self.f1(DeltaAbar, DeltaRbar, Thetabar),#/self.__f1(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A), 
+                    self.f2(DeltaAbar, DeltaRbar, Thetabar),#/self.__f2(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A),
+                    self.f3(DeltaAbar, DeltaRbar, Thetabar)]#/self.__f3(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A)]
     
     def solve(self, x0):
         """Compute the displacement of inner ring
