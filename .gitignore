@@ -8,6 +8,7 @@ __pycache__/
 # Test codes
 Hertz.py
 Test.py
+test_2.py
 
 # C extensions
 *.so
