@@ -226,10 +226,13 @@ class disp_solve_axial():
     def __init__(self, bearing: Bearing, loads:BearingLoads):
         self.__bearing = bearing
         self.__loads = loads
-        self.res = self.deltaa()
+        self.res = self.deltaa2()
     
-    def func(self, alpha, alpha0, Fa, Z, Kn, B, D):
-        return Fa/(Z*Kn*B*D) - np.sin(alpha)*(np.cos(alpha0)/np.cos(alpha) - 1)**1.5  
+    def func(self, X, alpha0, Fa, Z, B, D):
+        alpha, Kn = X
+        print(alpha)
+        print(alpha0)
+        return [Fa/(Z*Kn*(B*D)**1.5) - np.sin(alpha)*(np.cos(alpha0)/np.cos(alpha) - 1)**1.5, Kn-Stiffness(self.__bearing, alpha).K_n]
     
     def deltaa(self):
         compteur=0
@@ -247,6 +250,11 @@ class disp_solve_axial():
                 return self.__bearing.B*self.__bearing.ball.D*np.sin(alpha-self.__bearing.alpha0)/np.cos(alpha)
         return None
     
+    def deltaa2(self):
+        x0 = [self.__bearing.alpha0, Stiffness(self.__bearing, self.__bearing.alpha0).K_n]
+        res, infodict, ier, mesg  = fsolve(self.func, x0, args=(self.__bearing.alpha0, self.__loads.Fa, self.__bearing.Z, self.__bearing.B, self.__bearing.ball.D))
+        print(mesg)
+        return res
   
     
 class disp_solve_static():
