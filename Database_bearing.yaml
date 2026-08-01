@@ -1,0 +1,67 @@
+bearings:
+  default:
+    ball:
+      material: Steel
+      diameter: 0.00635
+    inner:
+      material: Steel
+      type: Inner
+      r: 0.003397
+      d: 0.025
+      d_fit: 0.020
+      b: 0.012
+      ds: 0.02796
+    outer:
+      material: Steel
+      type: Outer
+      r: 0.003429
+      d: 0.038
+      d_fit: 0.042
+      b: 0.012
+      ds: 0.03497
+    Z: 10
+
+  Barden C30X:
+    ball:
+      material: Ceramic
+      diameter: 0.00635
+    inner:
+      material: Steel
+      type: Inner
+      r: 0.00339725
+      d: 
+      d_fit: 0.020
+      b: 0.012
+      ds: 0.02796
+    outer:
+      material: Steel
+      type: Outer
+      r: 0.003429
+      d:
+      d_fit: 0.042
+      b: 0.012
+      ds: 0.03497
+    Z: 11
+
+
+  custom_1:
+    ball:
+      material: Ceramic
+      diameter: 0.008
+    inner:
+      material: Steel
+      type: Inner
+      r: 0.030
+      d: 0.004
+      d_fit: 0.025
+      b: 0.015
+      ds: 0.030
+    outer:
+      material: Steel
+      type: Outer
+      r: 0.040
+      d: 0.0041
+      d_fit: 0.045
+      b: 0.015
+      ds: 0.038
+    Z: 12
