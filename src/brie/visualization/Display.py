@@ -1,16 +1,17 @@
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Rectangle, Arc
-from Bearing import Bearing
-from Load import BearingLoads
-from Displacement_solver import Stiffness
 import numpy as np
+from ..core.Bearing import Bearing
+from ..core.Load import BearingLoads
+from ..mechanics.Displacement_solver import Stiffness
+
 
 class Display():
     def __init__(self):
         pass
     
-    def Display_ball_load(bearing: Bearing, Displacements):
+    def Display_ball_load(self, bearing: Bearing, Displacements):
         fig, ax = plt.subplots(1, 1, subplot_kw={'projection': 'polar'})
         Q=[]
         Stiffness_obj = Stiffness(bearing, bearing.alpha0)
@@ -23,7 +24,7 @@ class Display():
         ax.set_xticks(np.linspace(0, 2*np.pi, bearing.Z, endpoint=False)[:bearing.Z])
         plt.title('Force on ball [N]')
     
-    def Display_ball_angle(bearing: Bearing, Displacements):
+    def Display_ball_angle(self, bearing: Bearing, Displacements):
         fig, ax = plt.subplots(1, 1, subplot_kw={'projection': 'polar'})
         A=[]
         psi=list(bearing.psi_range())
@@ -35,7 +36,7 @@ class Display():
         ax.set_xticks(np.linspace(0, 2*np.pi, bearing.Z, endpoint=False)[:bearing.Z])
         plt.title('Contact angle on ball [°]')
     
-    def Display_contact_deformation(bearing: Bearing, Displacements):
+    def Display_contact_deformation(self, bearing: Bearing, Displacements):
         fig, ax = plt.subplots(1, 1, subplot_kw={'projection': 'polar'})
         DeltaI=[]
         DeltaE=[]
@@ -53,7 +54,7 @@ class Display():
         plt.title('Contact deformation on ball [µm]')
         plt.legend()
     
-    def Display_ball_pressure(bearing: Bearing, Displacements):
+    def Display_ball_pressure(self, bearing: Bearing, Displacements):
         fig, ax = plt.subplots(1, 1, subplot_kw={'projection': 'polar'})
         Stiffness_obj = Stiffness(bearing, bearing.alpha0)
         kappa_i = Stiffness_obj._kappa_i
@@ -78,7 +79,7 @@ class Display():
         plt.title('Contact pressure on ball[MPa]')
         plt.legend()
 
-    def Display(bearing: Bearing):
+    def Display(self, bearing: Bearing):
         def sagittas(part):
             return part.r + part.ds/2 - bearing._Ri
     

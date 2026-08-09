@@ -1,9 +1,16 @@
 import yaml
 import sys
+from pathlib import Path
+
 
 class Material:
     """Class material
     """
+    # Path to the material database
+    DATA_DIR = Path(__file__).parent.parent
+    print(DATA_DIR)
+    MATERIAL_DB_PATH = DATA_DIR / "io/databases/Database_material.yaml"
+
     def __init__(self, name: str):
         """Initialization of the Material class
 
@@ -27,9 +34,9 @@ class Material:
             dict: Dictionary of the material properties of the selected material
         """
         try:
-            with open("Database_material.yaml", 'r') as data:
-               temp=yaml.load(data, Loader=yaml.FullLoader)
-               temp2=temp[self.name]
+            with open(self.MATERIAL_DB_PATH, 'r') as data:
+               temp = yaml.load(data, Loader=yaml.FullLoader)
+               temp2 = temp[self.name]
                return temp
         except KeyError:
             print('Unknown material')

@@ -1,17 +1,18 @@
 import numpy as np
-import Material
+from .Material import Material
+
 
 class Ball():
     """Ball object class
     """
-    def __init__(self, Material: Material, D: float):
+    def __init__(self, material: Material, D: float):
         """Initialization of the Ball object
 
         Args:
-            Material (Material): Ball material
+            material (Material): Ball material
             D (float): Ball diameter in meters
         """
-        self.Mat = Material
+        self.Mat = material
         self.D = D
     
     def mass(self):
@@ -20,5 +21,5 @@ class Ball():
         Returns:
             float: Ball's mass
         """
-        return self.Mat.Rho * np.pi * (self.d**3)/6
+        return self.Mat.Rho * np.pi * (self.D**3)/6
 

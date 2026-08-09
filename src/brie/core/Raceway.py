@@ -1,22 +1,23 @@
 import numpy as np
-import Material
+from .Material import Material
+
 
 class Raceway():
     """Raceway object class
     """
-    def __init__(self, Material:Material, type: str, r:float, d:float, d_fit:float, b: float, ds : float):
+    def __init__(self, material: Material, type: str, r: float, d: float, d_fit: float, b: float, ds: float):
         """Initialization of the Raceway object
 
         Args:
-            Material (Material): Material of the raceway
-            type (str): Type of the racweay (Inner or Outer)
+            material (Material): Material of the raceway
+            type (str): Type of the raceway (Inner or Outer)
             r (float): Raceway groove curvature radius [m]
             d (float): Race diameter [m]
             d_fit (float): Raceway inner or outer diameter [m]
             b (float): Raceway width [m]
             ds (float): Shoulder diameter [m]
         """
-        self.Mat = Material
+        self.Mat = material
         self.type = type
         self.check_type()
         self.r = r
@@ -26,7 +27,5 @@ class Raceway():
         self.ds = ds
 
     def check_type(self):
-        if self.type!='Inner' and self.type!='Outer':
-            raise Exception("Body type not a Inner or Outer ring, please chose between Inner or Outer")
-        else:
-            print('Body type correct')
+        if self.type != 'Inner' and self.type != 'Outer':
+            raise ValueError("Body type not a Inner or Outer ring, please choose between Inner or Outer")

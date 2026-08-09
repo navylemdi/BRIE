@@ -1,12 +1,12 @@
 import numpy as np
-from Ball import Ball 
-from Raceway import Raceway
+from .Ball import Ball 
+from .Raceway import Raceway
 
 
 class Bearing():
     """Bearing object class
     """
-    def __init__(self, outer : Raceway, inner: Raceway, ball:Ball, Z:int):
+    def __init__(self, outer: Raceway, inner: Raceway, ball: Ball, Z: int):
         """Initialization of the Bearing object
 
         Args:
