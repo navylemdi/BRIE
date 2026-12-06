@@ -39,5 +39,7 @@ def create_bearing(name: str = "default"):
         b=cfg["outer"]["b"],
         ds=cfg["outer"]["ds"]
     )
+
+    loader_output=Bearing(outer, inner, ball, Z=cfg["Z"])
     print(f"Successfull import of {name} bearing")
-    return Bearing(outer, inner, ball, Z=cfg["Z"])
+    return loader_output

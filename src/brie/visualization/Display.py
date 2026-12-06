@@ -2,9 +2,9 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Rectangle, Arc
 import numpy as np
-from ..core.Bearing import Bearing
-from ..core.Load import BearingLoads
-from ..mechanics.Displacement_solver import Stiffness
+from src.brie.core.Bearing import Bearing
+from src.brie.core.Load import BearingLoads
+from src.brie.mechanics.Displacement_solver import Stiffness
 
 
 class Display():

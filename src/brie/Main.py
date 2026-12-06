@@ -4,14 +4,17 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent.parent))
 import numpy as np
 import matplotlib.pyplot as plt
-from src.brie.core.Material import Material
-from src.brie.core.Ball import Ball
-from src.brie.core.Raceway import Raceway
-from src.brie.core.Bearing import Bearing
-from src.brie.core.Load import BearingLoads
-from src.brie.mechanics.Displacement_solver import disp_solve_static, Stiffness
-from src.brie.visualization.Display import Display
-from src.brie.io.loaders import Bearing_loader
+from core import *#.Material import Material
+# from core.Ball import Ball
+# from core.Raceway import Raceway
+# from core.Bearing import Bearing
+# from core.Load import BearingLoads
+from mechanics import *
+from visualization import *
+from io.loaders import *
+# from mechanics.Displacement_solver import disp_solve_static, Stiffness
+# from visualization.Display import Display
+# from src.brie.io.loaders import Bearing_loader
 
 if __name__ == "__main__":
     # Ceramic = Material('Steel')

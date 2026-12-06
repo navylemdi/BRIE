@@ -21,7 +21,7 @@ bearings:
       ds: 0.03497
     Z: 10
 
-  Barden C30X:
+  Barden C30X_nocage:
     ball:
       material: Ceramic
       diameter: 0.00635
@@ -29,7 +29,7 @@ bearings:
       material: Steel
       type: Inner
       r: 0.00339725
-      d: 
+      d: 0.025
       d_fit: 0.020
       b: 0.012
       ds: 0.02796
@@ -37,12 +37,33 @@ bearings:
       material: Steel
       type: Outer
       r: 0.003429
-      d:
+      d: 0.038
+      d_fit: 0.042
+      b: 0.012
+      ds: 0.03497
+    Z: 14
+
+  Barden C30X_cage:
+    ball:
+      material: Ceramic
+      diameter: 0.00635
+    inner:
+      material: Steel
+      type: Inner
+      r: 0.00339725
+      d: 0.025
+      d_fit: 0.020
+      b: 0.012
+      ds: 0.02796
+    outer:
+      material: Steel
+      type: Outer
+      r: 0.003429
+      d: 0.038
       d_fit: 0.042
       b: 0.012
       ds: 0.03497
     Z: 11
-
 
   custom_1:
     ball:

@@ -1,7 +1,7 @@
-from scipy.optimize import fsolve
+from scipy.optimize import fsolve, minimize, brentq
 import numpy as np
-from Bearing import Bearing
-from Load import BearingLoads
+from src.brie.core.Bearing import Bearing
+from src.brie.core.Load import BearingLoads
 from scipy import integrate
 
 class Stiffness():
@@ -97,29 +97,20 @@ class Stiffness():
 
         Returns:
             float: Gap with zero
-        """                
+        """
+        k = np.asarray(k).item()          
         return 1 - 2/(k**2-1) * ((self.F(k)/self.S(k))-1) - GAMMA
     
     def solve_kappa(self, GAMMA):
-        """Résout H1(k, GAMMA) = 0 pour k avec fsolve.
+        """Résout H1(k, GAMMA) = 0 pour k avec brentq.
+        H1 est négatif proche de k=1 et tend vers 1-GAMMA > 0 pour k grand,
+        donc le signe change toujours dans [1.05, 1e4] pour 0 < GAMMA < 1.
         Verified
         """
-        try:
-            res, infodict, ier, mesg = fsolve(
-                self.H1,
-                x0=2,  # Valeur initiale
-                args=(GAMMA,),
-                full_output=True
-            )
-            if ier == 1:  # Succès
-                # print(f"Solution pour k: {res[0]}")
-                return res[0]
-            else:
-                print(f"fsolve n'a pas convergé: {mesg}")
-                return None
-        except Exception as e:
-            print(f"Erreur lors de la résolution: {e}")
-            return None
+        if not np.isfinite(GAMMA) or not 0 < GAMMA < 1:
+            raise ValueError(f"Cannot solve kappa: GAMMA={GAMMA} must be finite and in (0, 1). "
+                             "The contact angle probed by fsolve is likely outside the valid range.")
+        return brentq(self.H1, 1.05, 1e4, args=(GAMMA,))
         
     def equiv_E(self, part1, part2):
         """Equivalent modulus of elasticity
@@ -230,9 +221,17 @@ class disp_solve_axial():
     
     def func(self, X, alpha0, Fa, Z, B, D):
         alpha, Kn = X
-        print(alpha)
-        print(alpha0)
-        return [Fa/(Z*Kn*(B*D)**1.5) - np.sin(alpha)*(np.cos(alpha0)/np.cos(alpha) - 1)**1.5, Kn-Stiffness(self.__bearing, alpha).K_n]
+        # fsolve peut sonder des valeurs hors domaine (alpha invalide, cos(alpha) <= 0,
+        # probes nan) : on renvoie un résidu de pénalité au lieu de produire des nan.
+        if not np.isfinite(alpha) or not np.isfinite(Kn) or Kn <= 0 or abs(alpha) >= np.pi/2:
+            return [1e6, 1e6]
+        contact_term = np.cos(alpha0)/np.cos(alpha) - 1
+        eq1 = Fa/(Z*Kn*(B*D)**1.5) - np.sin(alpha)*max(contact_term, 0.0)**1.5
+        try:
+            eq2 = Kn - Stiffness(self.__bearing, alpha).K_n
+        except Exception:
+            return [1e6, 1e6]
+        return [eq1, eq2]
     
     def deltaa(self):
         compteur=0
@@ -252,7 +251,7 @@ class disp_solve_axial():
     
     def deltaa2(self):
         x0 = [self.__bearing.alpha0, Stiffness(self.__bearing, self.__bearing.alpha0).K_n]
-        res, infodict, ier, mesg  = fsolve(self.func, x0, args=(self.__bearing.alpha0, self.__loads.Fa, self.__bearing.Z, self.__bearing.B, self.__bearing.ball.D))
+        res, infodict, ier, mesg  = fsolve(self.func, x0, args=(self.__bearing.alpha0, self.__loads.Fa, self.__bearing.Z, self.__bearing.B, self.__bearing.ball.D), full_output=True)
         print(mesg)
         return res
   
@@ -274,7 +273,7 @@ class disp_solve_static():
 
     def __denom(self, DeltaAbar, DeltaRbar, Thetabar, psi):
         "Verified"
-        return np.sqrt((np.sin(self.__alpha0) + DeltaAbar + self.__Ri*Thetabar*np.cos(psi))**2 + (np.cos(self.__alpha0) + DeltaRbar*np.cos(psi))**2)
+        return max(np.sqrt((np.sin(self.__alpha0) + DeltaAbar + self.__Ri*Thetabar*np.cos(psi))**2 + (np.cos(self.__alpha0) + DeltaRbar*np.cos(psi))**2), 1)
 
     def __Ddenom_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar, psi):
         "Verified"
@@ -320,7 +319,7 @@ class disp_solve_static():
         "Verified"
         return 1.5 * self.__Ddenom_DThetabar(DeltaAbar, DeltaRbar, Thetabar, psi) * np.sqrt(self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - 1) * (np.cos(self.__alpha0) + DeltaRbar*np.cos(psi))*np.cos(psi)
     
-    def __Df1_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df1_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
@@ -404,7 +403,7 @@ class disp_solve_static():
                     self.f2(DeltaAbar, DeltaRbar, Thetabar),#/self.__f2(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A),
                     self.f3(DeltaAbar, DeltaRbar, Thetabar)]#/self.__f3(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A)]
     
-    def solve(self, x0):
+    def solve(self):
         """Compute the displacement of inner ring
 
         Args:
@@ -412,15 +411,31 @@ class disp_solve_static():
             Fr (float): Radial force applied on the inner ring [N]
             M (float): Moment applied on the inner ring [Nm]
         """
-        x0 = [self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, -self.__bearing._Theta/self.__bearing.A/2]
-        res, infodict, ier, mesg = fsolve(self.__system, x0, fprime=self.__Jacobian, full_output=True)
+        if self.__Fa!=0 and self.__Fr==0 and self.__M==0:
+            print('Axial pure case')
+            x0 = [self.__bearing._Pe/self.__bearing.A, 0, 0]
+        elif self.__Fa==0 and self.__Fr!=0 and self.__M==0:
+            print('Radial pure case')
+            x0 = [0, self.__bearing._Pd/self.__bearing.A, 0]
+        elif self.__Fa==0 and self.__Fr==0 and self.__M!=0:
+            print('Moment pure case')
+            x0 = [0, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A]
+        elif self.__Fa!=0 and self.__Fr!=0 and self.__M==0:
+            print('Combined force case')
+            x0 = [self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A]
+            
+        res, infodict, ier, mesg = fsolve(self.system, x0, fprime=self.__Jacobian, full_output=True, diag=[1, 1, 10])
         # print('x0', x0)
-        print('f(res)', self.__system(res))
+        # print('f(x0)', self.__system(x0))
+        print('f(res)', self.system(res))
         # print('result', res)
         # print('result mm', res[0] * self.A *1000, res[1] * self.A*1000, np.degrees(res[2] * self.A))
         print(mesg)
         # print(infodict)
-        return res[0], res[1], res[2], ier
+        f= lambda x: np.sum(np.log(np.abs(np.array(self.system(x)))))
+        # res = minimize(f, x0)
+        print(res)
+        return res[0], res[1], res[2]#, ier
     
     def solve_extended(self):
         lim=5
