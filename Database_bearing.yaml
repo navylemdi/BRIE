@@ -37,11 +37,14 @@ bearings:
       material: Steel
       type: Outer
       r: 0.003429
-      d:
+      d: 
       d_fit: 0.042
       b: 0.012
       ds: 0.03497
     Z: 11
+    alpha0: 25
+    dm: 0.0301
+    Pd: 0.00001
 
 
   custom_1:

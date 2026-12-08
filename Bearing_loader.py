@@ -39,5 +39,4 @@ def create_bearing(name: str = "default"):
         b=cfg["outer"]["b"],
         ds=cfg["outer"]["ds"]
     )
-
-    return Bearing(outer, inner, ball, Z=cfg["Z"])
+    return Bearing(outer, inner, ball, Z=cfg["Z"], Pd = cfg['Pd'], dm=cfg['dm'], alpha0=cfg['alpha0'])
