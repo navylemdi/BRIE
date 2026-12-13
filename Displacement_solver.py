@@ -257,11 +257,16 @@ class disp_solve_axial():
         return None
     
     def deltaa2(self):
-        x0 = [self.__bearing.alpha0, Stiffness(self.__bearing, self.__bearing.alpha0).K_n]
-        res, infodict, ier, mesg  = fsolve(self.func, x0, args=(self.__bearing.alpha0, self.__loads.Fa, self.__bearing.Z, self.__bearing.B, self.__bearing.ball.D))
-        print(mesg)
-        return res
-  
+        x0 = self.__bearing.alpha0
+        res, infodict, ier, mesg  = fsolve(self.func, x0, args=(self.__bearing, self.__loads), full_output=True)
+        self.alpha = res
+        if ier ==1:
+            print(mesg)
+            return self.__bearing.B*self.__bearing.ball.D*np.sin(self.alpha-self.__bearing.alpha0)/np.cos(self.alpha)
+        elif ier!=1:
+            print(mesg)
+            return None
+
     def deltaa3(self):
         x0 = self.__bearing.alpha0
         res = brentq(self.func, x0, np.pi/2, args=(self.__bearing, self.__loads))
