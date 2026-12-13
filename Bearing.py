@@ -243,10 +243,10 @@ class Bearing():
         return 3*Q/(2*np.pi*a*b)
     
     def alpha(self, DeltaAbar, DeltaRbar, Thetabar, psi):
-        return (np.sin(self.alpha0) + DeltaAbar + self.Ri * Thetabar*np.cos(psi)) / ((np.sin(self.alpha0) + DeltaAbar + self.Ri * Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))**2)**0.5
+        return (np.sin(self.alpha0) + DeltaAbar + self._Ri * Thetabar*np.cos(psi)) / ((np.sin(self.alpha0) + DeltaAbar + self._Ri * Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))**2)**0.5
     
     def alpha2(self, DeltaAbar, DeltaRbar, Thetabar, psi):
-        return (np.cos(self.alpha0) + DeltaRbar*np.cos(psi)) / ((np.sin(self.alpha0) + DeltaAbar + self.Ri * Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))**2)**0.5
+        return (np.cos(self.alpha0) + DeltaRbar*np.cos(psi)) / ((np.sin(self.alpha0) + DeltaAbar + self._Ri * Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))**2)**0.5
     
     def alpha3(self, DeltaAbar, DeltaRbar, Thetabar, psi):
-        return (np.sin(self.alpha0) + DeltaAbar + self.Ri * Thetabar*np.cos(psi)) / (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))
+        return (np.sin(self.alpha0) + DeltaAbar + self._Ri * Thetabar*np.cos(psi)) / (np.cos(self.alpha0) + DeltaRbar * np.cos(psi))
