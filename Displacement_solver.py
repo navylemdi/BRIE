@@ -1,4 +1,4 @@
-from scipy.optimize import fsolve
+from scipy.optimize import fsolve, root, brentq
 import numpy as np
 from Bearing import Bearing
 from Load import BearingLoads
@@ -256,6 +256,11 @@ class disp_solve_axial():
         print(mesg)
         return res
   
+    def deltaa3(self):
+        x0 = self.__bearing.alpha0
+        res = brentq(self.func, x0, np.pi/2, args=(self.__bearing, self.__loads))
+        self.alpha=res
+        return self.__bearing.B*self.__bearing.ball.D*np.sin(self.alpha-self.__bearing.alpha0)/np.cos(self.alpha)
     
 class disp_solve_static():
     def __init__(self, bearing: Bearing, loads : BearingLoads):
