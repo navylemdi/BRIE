@@ -6,7 +6,7 @@ from Raceway import Raceway
 class Bearing():
     """Bearing object class
     """
-    def __init__(self, outer : Raceway, inner: Raceway, ball:Ball, Z:int):
+    def __init__(self, outer : Raceway, inner: Raceway, ball:Ball, Z:int, Pd= None, dm=None, alpha0=None, **kwargs):
         """Initialization of the Bearing object
 
         Args:
@@ -23,20 +23,24 @@ class Bearing():
         self.inner = inner
         self.ball = ball
         self.Z = Z
-        self._dm=self.dm()
+        self._dm = dm if dm is not None else self.dm()
         self.fi=self.conformity(self.inner)
         self.fo=self.conformity(self.outer)
         self._validate_conformity()
         # print('RBx', (self.dm-self.ball.D*np.cos(alpha0))/(2*np.cos(self.alpha0)))
         self.B = self.fi+self.fo-1
         self.A = self.B * self.ball.D
-        self._Pd = self.Pd()
-        self.alpha0 = self.alpha0_calc()
+        self._Pd = Pd if Pd is not None else self.Pd()
+        # print('Pd=', self._Pd*1000000, 'µm')
+        self.alpha0 = np.radians(alpha0) if alpha0 is not None else self.alpha0_calc()
+        
         self._Pe = self.Pe()
         self._Theta = self.Theta()
         self.psi_array = self.psi_range()
         self._Ri = self.Ri()
         self._Ro = self.Ro()
+        self.inner.d = self._dm - self._Pd - 2*self.ball.D if self.inner.d is None else self.inner.d
+        self.outer.d = 2*self._dm-self.inner.d if self.outer.d is None else self.outer.d
 
     def conformity(self, ring: Raceway):
         """Bearing conformity computation
