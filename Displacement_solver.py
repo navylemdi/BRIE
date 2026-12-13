@@ -97,8 +97,8 @@ class Stiffness():
 
         Returns:
             float: Gap with zero
-        """                
-        return 1 - 2/(k**2-1) * ((self.F(k)/self.S(k))-1) - GAMMA
+        """         
+        return 1 - 2/(float(k[0])**2-1) * ((self.F(float(k[0]))/self.S(float(k[0])))-1) - GAMMA
     
     def solve_kappa(self, GAMMA):
         """Résout H1(k, GAMMA) = 0 pour k avec fsolve.
@@ -109,13 +109,12 @@ class Stiffness():
                 self.H1,
                 x0=2,  # Valeur initiale
                 args=(GAMMA,),
-                full_output=True
-            )
+                full_output=True)
             if ier == 1:  # Succès
                 # print(f"Solution pour k: {res[0]}")
                 return res[0]
             else:
-                print(f"fsolve n'a pas convergé: {mesg}")
+                print(f"fsolve pour le calcul de kappa n'a pas convergé: {mesg}")
                 return None
         except Exception as e:
             print(f"Erreur lors de la résolution: {e}")
@@ -146,7 +145,7 @@ class Stiffness():
         # print('GAMMAe', GAMMAe)
         # print('Exact Ki', Ki)
         # print('Exact Ke', Ke)
-        Kn = (1/(self.K_i**(2/3)) + 1/(self.K_i**(2/3)))**(-3/2)
+        Kn = (1/(self.K_i**(2/3)) + 1/(self.K_e**(2/3)))**(-3/2)
         return Kn
 
 class disp_solve_radial():
