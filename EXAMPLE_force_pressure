@@ -1,0 +1,48 @@
+from Load import *
+import Bearing_loader as BL
+from Displacement_solver import *
+from Display import *
+
+force = np.linspace(1, 5000,500)
+ball_pressure_inner_table=[]
+ball_pressure_outer_table=[]
+final_angle_table=[]
+
+for f in force :
+        loads = BearingLoads(f, 0, 0)
+        bearing = BL.create_bearing("Barden C30X")
+        # print(np.degrees(bearing.alpha0),'°')
+        displacement = disp_solve_axial(bearing, loads)
+        # print('Deltaa=', round(displacement.axial_disp*100_000,2), 'µm')
+        # print('Pe=', round(bearing._Pe*100_000,2), 'µm')
+        # print('Kn=', round(displacement.Kn), 'N / m^(3/2)')
+        # print('Final angle', round(np.degrees(displacement.alpha),2), '°')
+        ball_force = bearing.Q(displacement.axial_disp/bearing.A, 0, 0, 0, displacement.Kn)
+        # print('Force', round(ball_force,2),'N')
+        ball_pressure_inner = bearing.P(ball_force, displacement.alpha, bearing.inner)
+        ball_pressure_outer = bearing.P(ball_force, displacement.alpha, bearing.outer)
+        # print('P_i=', round(ball_pressure_inner*1e-6, 2),'MPa')
+        # print('P_o=', round(ball_pressure_outer*1e-6, 2),'MPa')
+        ball_pressure_inner_table.append(ball_pressure_inner*1e-6)
+        ball_pressure_outer_table.append(ball_pressure_outer*1e-6)
+        final_angle_table.append(np.degrees(displacement.alpha))
+
+fig, ax1 = plt.subplots(figsize=(10, 6))
+ax1.plot(force, ball_pressure_inner_table, c='r', label='Inner ring')
+ax1.plot(force, ball_pressure_outer_table, c='b', label='Outer ring')
+ax1.set_xlabel('Axial load [N]')
+ax1.set_ylabel('Pressure [MPa]')
+
+ax2 = ax1.twinx()
+ax2.set_ylabel('Contact angle [°]')
+ax2.plot(force, final_angle_table, c='k', label='Contact angle')
+
+lines1, labels1 = ax1.get_legend_handles_labels()
+lines2, labels2 = ax2.get_legend_handles_labels()
+ax1.legend(lines1 + lines2, labels1 + labels2, loc='upper left')
+
+plt.tight_layout()
+ax1.grid(True, linestyle='-', alpha=0.6)
+ax2.grid(True, linestyle='--') 
+plt.show()
+
