@@ -225,7 +225,8 @@ class disp_solve_axial():
     def __init__(self, bearing: Bearing, loads:BearingLoads):
         self.__bearing = bearing
         self.__loads = loads
-        self.res = self.deltaa2()
+        self.axial_disp = self.deltaa3()
+        self.Kn = Stiffness(bearing, self.alpha).K_n
     
     def func(self, alpha, bearing, loads):
         alpha0= bearing.alpha0
