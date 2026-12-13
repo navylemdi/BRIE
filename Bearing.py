@@ -187,7 +187,7 @@ class Bearing():
     def Q_max(self, deltaAbar, deltaRbar, Thetabar, Kn):
         return Kn * self.A**1.5 * (((np.sin(self.alpha0) + deltaAbar + self.Ri*Thetabar)**2 + (np.cos(self.alpha0) + deltaRbar)**2)**0.5-1)**1.5
     
-    def a(self, Q, kappa, part):
+    def a(self, Q, alpha, part):
         """Compute ellipse axis
         Verified
         Args:
@@ -198,13 +198,16 @@ class Bearing():
         Returns:
             float: _description_
         """
+        from Displacement_solver import Stiffness
+        stiffness = Stiffness(self, alpha)
         if part.type=='Inner':
-            R = self.R_i
+            R = self._Ri
+            kappa = stiffness._kappa_i
         elif part.type=='Outer':
-            R = self.R_e
-        
-        Sk = self.S(kappa)
-        E = self.equiv_E(self.ball, part)  
+            R = self._Ro
+            kappa = stiffness._kappa_e
+        Sk = stiffness.S(kappa)
+        E = stiffness.equiv_E(self.ball, part)  
         # print('R', R)
         # print('self.S(kappa)', self.S(kappa))
         # print('kappa', kappa)
@@ -213,7 +216,7 @@ class Bearing():
         a = (6*kappa**2 * Sk * Q * R/(np.pi*E))**(1/3)
         return a
     
-    def b(self, Q, kappa, part):
+    def b(self, Q, alpha, part):
         """Compute ellipse axis
         Verified
         Args:
@@ -224,22 +227,26 @@ class Bearing():
         Returns:
             float: _description_
         """
+        from Displacement_solver import Stiffness
+        stiffness = Stiffness(self, alpha)
         if part.type=='Inner':
-            R = self.R_i
-
+            R = self._Ri
+            kappa = stiffness._kappa_i
         elif part.type=='Outer':
-            R = self.R_e
-        
-        Sk = self.S(kappa)
-        E = self.equiv_E(self.ball, part)  
-        b = (6*Sk*Q*R/(np.pi*kappa*self.equiv_E(self.ball, part)))**(1/3)
+            R = self._Ro
+            kappa = stiffness._kappa_e
+        Sk = stiffness.S(kappa)
+        E = stiffness.equiv_E(self.ball, part)  
+        b = (6*Sk*Q*R/(np.pi*kappa*E))**(1/3)
         return b
     
     def Q(self, DeltaAbar, DeltaRbar, Thetabar, psi, Kn):
-        return Kn * self.A**1.5 * (((np.sin(self.alpha0) + DeltaAbar + self.Ri*Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar*np.cos(psi))**2)**0.5 -1)**1.5
+        return Kn * self.A**1.5 * (((np.sin(self.alpha0) + DeltaAbar + self._Ri*Thetabar*np.cos(psi))**2 + (np.cos(self.alpha0) + DeltaRbar*np.cos(psi))**2)**0.5 -1)**1.5
     
-    def P(self, Q, a, b):
+    def P(self, Q, alpha, part):
         #Verified
+        a=self.a(Q, alpha, part)
+        b=self.b(Q, alpha, part)
         return 3*Q/(2*np.pi*a*b)
     
     def alpha(self, DeltaAbar, DeltaRbar, Thetabar, psi):
