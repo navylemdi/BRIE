@@ -186,8 +186,8 @@ class disp_solve_radial():
         return 0.5 * (1-Pd/(2*deltar))
 
     def func(self, deltar, Fr, Z, Kn, Pd):
+        deltar=deltar[0]
         epsilon = self.eps(Pd, deltar)
-
         return Fr-Z*Kn*(deltar-0.5*Pd)**1.5 * self.Jr(epsilon)#Fr - Z*Kn*(deltar-0.5*Pd)**1.5 * Jr(epsilon)
 
     def eps_prim(self, Deltar, Pd):
@@ -201,6 +201,7 @@ class disp_solve_radial():
             psil = np.arccos(1-2*epsilon)
         integrand = lambda p: self.eps_prim(Deltar, Pd)*1/(2*np.pi) * 1.5 * (1-1/(2*epsilon)*(1-np.cos(p)))**0.5 *(1-np.cos(p))/(2*epsilon**2) * np.cos(p)
         result, abserr = integrate.quad(integrand, -psil , psil, limit=200)
+        print(result)
         return result
 
     def funcprim(self, Deltar, Fr, Z, Kn , Pd):
