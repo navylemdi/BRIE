@@ -337,7 +337,7 @@ class disp_solve_static():
         "Verified"
         return 1.5 * self.__Ddenom_DThetabar(DeltaAbar, DeltaRbar, Thetabar, psi) * np.sqrt(self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - 1) * (np.cos(self.__alpha0) + DeltaRbar*np.cos(psi))*np.cos(psi)
     
-    def __Df1_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
+    def Df1_DdeltaAbar(self, DeltaAbar, DeltaRbar, Thetabar):
         sum=0
         for psi in self.__psi_array:
             sum += (self.__Du1_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi) * self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi) - self.__u1(DeltaAbar, DeltaRbar, Thetabar, psi)*self.__Ddenom_DdeltaAbar(DeltaAbar, DeltaRbar, Thetabar, psi))/self.__denom(DeltaAbar, DeltaRbar, Thetabar, psi)**2
@@ -430,9 +430,9 @@ class disp_solve_static():
             M (float): Moment applied on the inner ring [Nm]
         """
         x0 = [self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, -self.__bearing._Theta/self.__bearing.A/2]
-        res, infodict, ier, mesg = fsolve(self.__system, x0, fprime=self.__Jacobian, full_output=True)
+        res, infodict, ier, mesg = fsolve(self.system, x0, fprime=self.__Jacobian, full_output=True)
         # print('x0', x0)
-        print('f(res)', self.__system(res))
+        print('f(res)', self.system(res))
         # print('result', res)
         # print('result mm', res[0] * self.A *1000, res[1] * self.A*1000, np.degrees(res[2] * self.A))
         print(mesg)
