@@ -422,7 +422,7 @@ class disp_solve_static():
                     self.f2(DeltaAbar, DeltaRbar, Thetabar),#/self.__f2(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A),
                     self.f3(DeltaAbar, DeltaRbar, Thetabar)]#/self.__f3(self.__bearing._Pe/self.__bearing.A, self.__bearing._Pd/self.__bearing.A, self.__bearing._Theta/self.__bearing.A)]
     
-    def solve(self, x0):
+    def solve(self):
         """Compute the displacement of inner ring
 
         Args:
@@ -434,7 +434,7 @@ class disp_solve_static():
         print('x0:', self.__bearing._Pe, self.__bearing._Pd, -np.degrees(self.__bearing._Theta)/2)
         res = root(self.system, x0, method='lm', tol=1e-6)
         print(res.success)
-        return res.x[0]*self.__A, res.x[1]*self.__A, res.x[2]*self.__A, res.success
+        return res.x[0], res.x[1], res.x[2], res.success
     
     def solve_extended(self):
         lim=5
